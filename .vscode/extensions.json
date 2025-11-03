@@ -1,0 +1,7 @@
+{
+  "recommendations": [
+    "vscode-icons-team.vscode-icons", // vscode icons
+    "bmewburn.vscode-intelephense-client", // php intelisense
+    "royalpizza.taskpiea" // task management
+  ]
+}

@@ -1,0 +1,29 @@
+[TASKS]
+
+
+[ISSUES]
+- // TODO: Not sure I can do this [src/api/auth/logout.php::6]
+- // TODO: call logout.php [src/home.js::1]
+- <!-- TODO: THIS IS NOT IMPLEMENTED --> [src/api/auth/refresh.php::0]
+- // TODO: This is really a developer flag. Find a better way to handle this. [src/api/auth/_auth.php::14]
+- // TODO: implement real key gathering [src/api/auth/_auth.php::27]
+- // TODO: Decide if we want to support url friendly encodings. [src/api/auth/_auth.php::41]
+- // TODO: Decide if we want to support url friendly decodings. [src/api/auth/_auth.php::48]
+- // TODO: return an array of token data + token state here instead. (TokenState, Sub, Exp) [src/api/auth/_auth.php::213]
+- // TODO: return an array of token data + token state here instead. (TokenState, Sub, Exp) [src/api/auth/_auth.php::251]
+- // TODO: Add database checks here to ensure uuid is all good [src/api/auth/_auth.php::292]
+- // TODO: handle this scenario [src/api/auth/_auth.php::297]
+- // TODO: Revaluate this script and how it should be handled. [src/api/_setup.php::1]
+
+[USERS]
+- royalpizza
+- tim
+
+[SETTINGS]
+Scanner.Keyword: TODO
+Scanner.Keyword: FIXME
+Scanner.Keyword: BUG
+Scanner.Exclude: *.md
+Scanner.Exclude: *.taskp
+Scanner.Exclude: .git
+Scanner.Exclude: .vscode

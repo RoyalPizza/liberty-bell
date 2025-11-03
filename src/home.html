@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Home</title>
+    <link rel="stylesheet" href="simple.css">
+</head>
+
+<body>
+    <main>
+        <h1>HOME</h1>
+        <span>Logged in as: </span>
+        <span id="currentUser"></span>
+        <br>
+        <form action="/api/auth/logout.php" method="POST">
+            <button type="submit">Logout</button>
+        </form>
+        
+    </main>
+    <script src="home.js"></script>
+</body>
+
+</html>
