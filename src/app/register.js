@@ -1,5 +1,5 @@
 /**
- * Validates an email/username input value.
+ * Validates an email input value.
  * @param {HTMLInputElement} input
  * @returns {string} An error message, or an empty string if valid.
  */
@@ -19,56 +19,38 @@ function validateEmail(input) {
 }
 
 /**
- * Validates a password field.
+ * Validates an company input value.
  * @param {HTMLInputElement} input
  * @returns {string} An error message, or an empty string if valid.
  */
-function validatePassword(input) {
-    const password = input.value.trim();
+function validateCompany(input) {
+    const company = input.value.trim();
     let error = '';
-
-    if (password.length === 0) {
-        error = 'Password is required.';
-    } else if (password.length < 12) {
-        error = 'Password must be at least 12 characters long.';
-    } else if (password.length > 128) {
-        error = 'Password must be 128 characters or fewer.';
-    } else if (/\s/.test(input.value)) {
-        error = 'Password must not contain spaces.';
-    }
-
     return error;
 }
 
 /**
- * Handles changes to an input field intended for email or username validation.
+ * Handles changes to an input field intended for email validation.
  * Lets the browser handle built-in HTML5 validation (e.g., `type="email"`).
  *
  * @param {Event} e - The input or change event triggered by the user.
  * @returns {void}
  */
-function usernameInputChanged(e) {
+function emailInputChanged(e) {
     if (!(e.target instanceof HTMLInputElement)) { return; }
     const error = validateEmail(e.target);
     e.target.setCustomValidity(error);
 }
 
 /**
- * Handles input events for the password field.
- *
- * Implements OWASP-aligned validation rules:
- *  - Minimum length of 12 characters (recommended baseline)
- *  - Maximum length of 128 characters (to avoid abuse)
- *  - Rejects whitespace-only or leading/trailing spaces
- *  - Optional: checks for at least one letter and one number/symbol
- *  - Avoids overly restrictive composition rules (per OWASP guidance)
+ * 
  *
  * @param {Event} e - The input or change event triggered by the user.
  * @returns {void}
  */
-function passwordInputChanged(e) {
+function companyInputChanged(e) {
     if (!(e.target instanceof HTMLInputElement)) { return; }
-    const error = validatePassword(e.target);
+    const error = validateCompany(e.target);
     e.target.setCustomValidity(error);
 }
 
@@ -79,25 +61,26 @@ async function registerFormSubmitted(e) {
     const emailError = validateEmail(emailInput);
     emailInput.setCustomValidity(emailError);
 
-    const passwordInput = document.getElementById('password');
-    const passwordError = validatePassword(passwordInput);
-    passwordInput.setCustomValidity(passwordError);
+    const companyInput = document.getElementById('company');
+    const companyError = validatePassword(companyInput);
+    companyInput.setCustomValidity(companyError);
 
     if (!e.target.reportValidity()) {
         return;
     }
 
     const email = emailInput.value.trim();
-    const password = passwordInput.value.trim();
-    const response = await fetch('/api/auth/register.php', {
+    const company = companyInput.value.trim();
+    const response = await fetch('api/auth/register.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password })
+        body: JSON.stringify({ email, company })
     });
 
     const data = await response.json();
     if (data.success) {
-        window.location.href = '/Home.html';
+        alert("success");
+        //window.location.href = '/Home.html';
     } else if (data.invalid) {
         // server says invalid, which means dupilcate email
         alert('invalid');
@@ -108,10 +91,23 @@ async function registerFormSubmitted(e) {
     }
 }
 
+function showStep(step) {
+    for (let i = 0; i <= 6; i++) {
+        let id = "register_step" + step;
+        let div = document.getElementById(id);
+        if (i == step) {
+            div.classList.remove("hidden");
+        } else {
+            div.classList.add("hidden");
+        }
+    }
+}
+
 function setup() {
-    document.getElementById('email').addEventListener('input', usernameInputChanged);
-    document.getElementById('password').addEventListener('input', passwordInputChanged);
-    document.getElementById('registerForm').addEventListener('submit', registerFormSubmitted);
+    document.getElementById('email').addEventListener('input', emailInputChanged);
+    document.getElementById('company').addEventListener('input', companyInputChanged);
+    document.getElementById('registerForm_step1').addEventListener('submit', registerFormSubmitted);
+    showStep(1);
 }
 
 // Call setup function when the DOM is fully loaded

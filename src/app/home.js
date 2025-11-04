@@ -3,7 +3,7 @@ function logout() {
 }
 
 async function UpdateUser() {
-    const response = await fetch('/api/users/whoami.php', {
+    const response = await fetch('../api/users/whoami.php', {
         method: 'GET',
         credentials: 'include'
     });

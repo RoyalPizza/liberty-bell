@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Register</title>
+    <link rel="stylesheet" href="../css/simple.css">
+</head>
+
+<body>
+    <main>
+        <div id="register_step1">
+            <form id="registerForm_step1">
+                <input type="email" id="email" name="email" placeholder="Email" maxlength="254" required>
+                <input type="text" id="company" name="company" placeholder="Company" required>
+                <br>
+                <button type="submit">Register</button>
+            </form>
+        </div>
+
+        <div id="register_step2" class="hidden">
+            <p>confirm email with code</p>
+            <br>
+            <button>Next</button>
+        </div>
+
+        <div id="register_step3" class="hidden">
+            <p>confirm pricing</p>
+            <br>
+            <button>Next</button>
+        </div>
+
+        <div id="register_step4" class="hidden">
+            <p>confirm purchase</p>
+            <br>
+            <buton>Next</buton>
+        </div>
+
+        <div id="register_step5" class="hidden">
+            <p>purchase confirmed and account created, go to home page</p>
+            <br>
+            <button>Next</button>
+        </div>
+
+    </main>
+    <script src="../js/register.js"></script>
+</body>
+
+</html>
+
+<!-- 
+TODO: not sure that we need this because its not for billing. 
+Maybe have it as optional data after the fact? 
+Or try to get the info from billing and auto fill it, but let them edit
+after making the account.
+We only actually need a unique email for this.
+-->
+
+<!-- 
+<input type="text" id="street" name="street" placeholder="Street">
+<input type="text" id="city" name="city" placeholder="City">
+<input type="text" id="state" name="state" placeholder="State">
+<input type="text" id="zip" name="zip" placeholder="Zip">
+<input type="tel" id="phone" name="phone" placeholder="Phone"> 
+-->
