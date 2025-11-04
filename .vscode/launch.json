@@ -1,0 +1,23 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run PHP Server",
+      "type": "php",
+      "request": "launch",
+      "program": "",
+      "cwd": "${workspaceFolder}",
+      "runtimeArgs": ["-S", "localhost:8000"],
+      "port": 8000,
+      "preLaunchTask": "open-browser"
+    }
+  ],
+  "tasks": [
+    {
+      "label": "open-browser",
+      "type": "shell",
+      "command": "xdg-open http://localhost:8000 || open http://localhost:8000 || start http://localhost:8000",
+      "problemMatcher": []
+    }
+  ]
+}

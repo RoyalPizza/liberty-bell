@@ -1,10 +1,23 @@
 # Liberty Bell
 A simple time tracking website.
 
-# Development Enviroment
-```bash
-# 1. Get PHP 8.1+ with SQLite
-sudo apt install php php-sqlite3
+*Note: In vscode, use ctrl+shift+v to view this markdown. Or press the icon in the top right of vscdoe.*
 
-# 2. Run
-php -S 0.0.0.0:8000
+# Development Enviroment
+These notes are for a linux debian/ubuntu enviroment.
+
+## Install
+To run this project, ensure that php & php-sqlite3 are installed.
+
+```bash
+sudo apt install php php-sqlite3
+```
+
+## Run
+To run the project, start the php dev server, then go to localhost:8000 in your browser.
+The project has to be run as sudo because it stores the db & logs in folders only root can access.
+
+```bash
+cd src
+sudo php -S localhost:8000
+```

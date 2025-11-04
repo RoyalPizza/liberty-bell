@@ -1,5 +1,51 @@
 [TASKS]
+-- v0.1 (base + account creation)
+-- the goal of this version is to implement a basic home page system
+-- and to add the UI for basic account creation. This will not support
+-- logging in with that account yet, but it will make the DB and such.
+- create a high level design for the website [#C5464]
+    -- do we need a navbar for pricing and signup?
+    -- or just have it all on the home page?
+    -- do we need a feature page?
+    -- basically create a high level outline of what pages we want.
+- convert index.html to a landing page [#699BC]
+- create the navigation & plank pages for public pages  [#52967]
+    -- these are the public page that do not require authentication
+    -- based on task #C5464
+- remove nginx configuration  [#16B34]
+- decide on authentication method [#2C755]
+    -- do we want to have a password system? or no password system?
+- decide if we need auto logout [#56C15]
+    -- if we do not need auto logout, this simplifies client code alot
+- create html page for account creation. [#C4CED]
+- implement _setup.php call off account creation [#47617]
 
+-- v0.2 (authentication)
+-- the goal of this version is to update the login and authentication code
+-- to use the new account system (and its linked databases)
+- update authentication to support client side token refresh [#A9141]
+- add client side auto logout [#E73B3]
+- add account number to token [#0101E]
+- add support for connecting to a sqlite db based on account number [#C2A34]
+
+-- v0.3 (administration)
+-- the goal of this version is to add the administration pages for configuring
+-- employees and any other admin items.
+- create employees [#D5876]
+
+-- v0.4 (time entry)
+-- the goal of this version is to add the page for employees to login and log time.
+
+-- v0.5 (ui polish)
+-- the goal of this version is to make the UI nicer. Add CSS and such.
+- come up with product name [#76476]
+- come up with icon for product [#5610E]
+
+-- v0.6 (reporting)
+-- the goal of this version is to make the systems for running reports
+
+-- v0.7 (cloud hosting testing)
+-- the goal of this version is to host the project on a free cloud host for testing
 
 [ISSUES]
 - // TODO: Not sure I can do this [src/api/auth/logout.php::6]
