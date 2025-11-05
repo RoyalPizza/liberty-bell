@@ -1,3 +1,6 @@
+const START_STEP = 1;
+const END_STEP = 4;
+
 /**
  * Validates an email input value.
  * @param {HTMLInputElement} input
@@ -54,7 +57,16 @@ function companyInputChanged(e) {
     e.target.setCustomValidity(error);
 }
 
-async function registerFormSubmitted(e) {
+function registerFormStep1Submitted(e) {
+    e.preventDefault();
+
+    const selected = document.querySelector('input[name="pricing"]:checked');
+    if (selected) {
+        showStep(2);
+    }
+}
+
+async function registerFormStep2Submitted(e) {
     e.preventDefault();
 
     // validate inputs
@@ -63,8 +75,24 @@ async function registerFormSubmitted(e) {
     emailInput.setCustomValidity(emailError);
 
     const companyInput = document.getElementById('company');
-    const companyError = validatePassword(companyInput);
+    const companyError = validateCompany(companyInput);
     companyInput.setCustomValidity(companyError);
+
+    const subscriptionId = document.querySelector('input[name="pricing"]:checked').id;
+    let subscription = 0;
+    switch (subscriptionId) {
+        case 'trial':
+            subscription = 1;
+            break;
+        case 'monthly':
+            subscription = 2;
+            break;
+        case 'annually':
+            subscription = 3;
+            break;
+        default:
+            subscription = 0;
+    }
 
     if (!e.target.reportValidity()) {
         return;
@@ -73,29 +101,90 @@ async function registerFormSubmitted(e) {
     // send registration info to server
     const email = emailInput.value.trim();
     const company = companyInput.value.trim();
-    const response = await fetch('api/register/confirm-email.php', {
+    const response = await fetch('../api/register/start-registration.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, company })
+        body: JSON.stringify({ email, company, subscription })
     });
+
+    if (!response.ok) {
+        // TODO: handle this
+        alert("THE ALIENS HAVE INVADED");
+        return;
+    }
 
     const data = await response.json();
     if (data.success) {
-        alert("success");
-        //window.location.href = '/Home.html';
-    } else if (data.invalid) {
-        // server says invalid, which means dupilcate email
-        alert('invalid');
+        alert(data.success);
+        showStep(3);
     } else if (data.error) {
         alert(data.error);
     } else {
-        alert('Register failed.');
+        alert('No reponse?');
+    }
+}
+
+async function registerFormStep3Submitted(e) {
+    e.preventDefault();
+
+    // validate inputs
+    const emailInput = document.getElementById('email');
+    const emailError = validateEmail(emailInput);
+    emailInput.setCustomValidity(emailError);
+
+    const subscriptionId = document.querySelector('input[name="pricing"]:checked').id;
+    let subscription = 0;
+    switch (subscriptionId) {
+        case 'trial':
+            subscription = 1;
+            break;
+        case 'monthly':
+            subscription = 2;
+            break;
+        case 'annually':
+            subscription = 3;
+            break;
+        default:
+            subscription = 0;
+    }
+
+    const emailCodeInput = document.getElementById('email_code');
+    // TODO: perform client side validation
+
+    if (!e.target.reportValidity()) {
+        return;
+    }
+
+    // send registration info to server
+    const email = emailInput.value.trim();
+    const emailCode = emailCodeInput.value.trim();
+    const response = await fetch('../api/register/confirm-email.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, emailCode })
+    });
+
+    if (!response.ok) {
+        // TODO: handle this
+        alert("THE ALIENS HAVE INVADED");
+        return;
+    }
+
+    const data = await response.json();
+    if (data.success) {
+        alert(data.success);
+        showStep(4);
+    } else if (data.error) {
+        alert(data.error);
+    } else {
+        alert('No reponse?');
     }
 }
 
 function showStep(step) {
-    for (let i = 0; i <= 6; i++) {
-        let id = "register_step" + step;
+    // TODO: make make this a constant so its more obvious
+    for (let i = START_STEP; i <= END_STEP; i++) {
+        let id = "register_step" + i;
         let div = document.getElementById(id);
         if (i == step) {
             div.classList.remove("hidden");
@@ -108,7 +197,9 @@ function showStep(step) {
 function setup() {
     document.getElementById('email').addEventListener('input', emailInputChanged);
     document.getElementById('company').addEventListener('input', companyInputChanged);
-    document.getElementById('register_step2_form').addEventListener('submit', registerFormSubmitted);
+    document.getElementById('register_step1_form').addEventListener('submit', registerFormStep1Submitted);
+    document.getElementById('register_step2_form').addEventListener('submit', registerFormStep2Submitted);
+    document.getElementById('register_step3_form').addEventListener('submit', registerFormStep3Submitted);
     showStep(1);
 }
 

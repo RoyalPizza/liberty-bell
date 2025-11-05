@@ -1,10 +1,10 @@
 <?php
-/**
+/***
  * confirm-email.php
  * 
- * Handles creating a registration record in the master databse and sending
- * a email to confirm an email address for registration.
+ * This confirms an email code provided by the client.
  */
+
 
 require_once '../_global.php';
 require_once '../_validate.php';
@@ -14,8 +14,7 @@ header('Content-Type: application/json');
 // get user input and validate it
 $input = json_decode(file_get_contents('php://input'), true);
 $email = trim($input['email'] ?? '');
-$company = trim($input['company'] ?? '');
-$subscription = (int)($input['subscription'] ?? -1);
+$emailCode = trim($input['emailCode'] ?? '');
 
 $validEmail = validateEmailInput($email);
 if (!$validEmail['valid']) {
@@ -23,34 +22,28 @@ if (!$validEmail['valid']) {
     exit;
 }
 
-$validCompany = validateCompanyInput($company);
-if (!$validCompany['valid']) {
-    echo json_encode(['error' => 'Invalid company.']);
+// TODO: add real code validation. Basicaly just sanitizing the input.
+$validCode = true;
+if (!$validCode) {
+    echo json_encode(['error' => 'Invalid email code']);
     exit;
 }
 
-$validSubscription = isValidSubscription($subscription);
-if (!$validSubscription) {
-    echo json_encode(['error' => 'Invalid subscription chosen.']);
-    exit;
-}
-
-$email_confirm_code = sprintf("%06d", random_int(0, 999999));
-
-// update master database with pending registration
-try {
-    $db = ensureMasterDatabaseExists();
-    // Note: it was decided that we will allow any number of accounts for a single email.
-
-    $stmt = $db->prepare('INSERT INTO registrations (company, email, subscription, status, email_confirm_code) VALUES (:company, :email, :subscription, :status, :email_confirm_code)');
-    $stmt->bindValue(':company', $company, SQLITE3_TEXT);
-    $stmt->bindValue(':email', $email, SQLITE3_TEXT);
-    $stmt->bindValue(':subscription', $subscription, SQLITE3_TEXT);
-    $stmt->bindValue(':status', REGISTRATION_CONFIRMING_EMAIL, SQLITE3_TEXT);
-    $stmt->bindValue(':subscription', $subscription, SQLITE3_TEXT);
-    $stmt->bindValue(':email_confirm_code', $email_confirm_code, SQLITE3_TEXT);
-    $stmt->execute();
+try{
+    $db = getMasterDB();
+    $updateStmt = $db->prepare("UPDATE registrations SET status = :status, email_confirm_code = NULL WHERE email = :email AND email_confirm_code = :email_confirm_code AND status < :status");
+    $updateStmt->bindValue(':status', REGISTRATION_EMAIL_CONFIRMED, SQLITE3_INTEGER);
+    $updateStmt->bindValue(':email', $email, SQLITE3_TEXT);
+    $updateStmt->bindValue(':email_confirm_code', $emailCode, SQLITE3_TEXT);
+    $updateStmt->execute();
+    $updated = $db->changes() === 1;
+    error_log("email=$email, code=$emailCode, status=" . REGISTRATION_EMAIL_CONFIRMED);
     $db->close();
+
+    if (!$updated) {
+        echo json_encode(['invalid' => 'failed to validate ' . $updated]);
+    }
+
 } catch (Exception $e) {
     if (isset($db)) {
         $db->close();
@@ -59,8 +52,6 @@ try {
     exit;
 }
 
-// TODO: send confirmation email to server
-
 // TODO: remove the confirm code from the return. its for testing only.
-echo json_encode(['success' => $email_confirm_code]);
+echo json_encode(['success' => 'please proceed to payment']);
 exit;

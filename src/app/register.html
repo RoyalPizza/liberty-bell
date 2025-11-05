@@ -5,17 +5,21 @@
     <meta charset="UTF-8">
     <title>Register</title>
     <link rel="stylesheet" href="../css/simple.css">
+    <link rel="icon" href="../assets/favicon.ico">
     <script src="register.js"></script>
 </head>
 
 <body>
     <main>
         <div id="register_step1">
-            <form id="registerForm_step1">
+            <form id="register_step1_form">
                 <p>confirm pricing</p>
                 <input type="radio" id="trial" name="pricing" value="Trial">
-                <input type="radio" id="monthly" name="pricing" value="Monthly">
-                <input type="radio" id="anually" name="pricing" value="Anually">
+                <label for="trial">Trial</label>
+                <input type="radio" id="monthly" name="pricing" value="Monthly" checked>
+                <label for="monthly">Monthly</label>
+                <input type="radio" id="annually" name="pricing" value="Anually">
+                <label for="annually">Annually</label>
                 <br>
                 <button type="submit">Next</button>
             </form>
@@ -31,15 +35,20 @@
         </div>
 
         <div id="register_step3" class="hidden">
-            <p>confirm email with code</p>
+            <form id="register_step3_form">
+                <p>confirm email with code</p>
+            <input type="text" id="email_code" name="email_code" placeholder="Enter 6-digit code" maxlength="6"
+                required>
             <br>
-            <button>Next</button>
+            <button type="submit">Next</button>
+            </form>
+            
         </div>
 
         <div id="register_step4" class="hidden">
             <p>redirecting to payment screen...</p>
             <br>
-            <buton>Next</buton>
+            <button>Next</button>
         </div>
 
     </main>

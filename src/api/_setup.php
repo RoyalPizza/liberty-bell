@@ -1,4 +1,5 @@
 <?php
+
 /**
  * _setup.php
  * 
@@ -15,11 +16,14 @@ function printDiagnostics()
 {
     echo 'Attempting to open: ' . DATA_DIR . '<br>';
     echo 'Running as: ' . get_current_user() . '<br>';
-    echo 'Effective user: ' . getenv('USERNAME') . '<br>';
+    echo 'Effective user: ' . (getenv('USER') ?: getenv('USERNAME') ?: 'unknown') . '<br>';
     echo 'System user (whoami): ' . shell_exec('whoami') . '<br>';
 
-    echo 'DB_PATH: ' . DATA_DIR . '<br>';
-    echo 'Exists? ' . (file_exists(DATA_DIR) ? 'Yes' : 'No') . '<br>';
+    echo 'WEB_DIR: ' . WEB_DIR . ' ' . (file_exists(WEB_DIR) ? 'Yes' : 'No') . '<br>';
+    echo 'DATA_DIR: ' . DATA_DIR . ' ' . (file_exists(DATA_DIR) ? 'Yes' : 'No') . '<br>';
+    echo 'LOGS_DIR: ' . LOGS_DIR . ' ' . (file_exists(LOGS_DIR) ? 'Yes' : 'No') . '<br>';
+    echo 'CONFIG_DIR: ' . CONFIG_DIR . ' ' . (file_exists(CONFIG_DIR) ? 'Yes' : 'No') . '<br>';
+
     echo 'Folder writable? ' . (is_writable(dirname(DATA_DIR)) ? 'Yes' : 'No') . '<br>';
 }
 
@@ -38,7 +42,8 @@ function ensureDirectoriesExists()
     }
 }
 
-function ensureConfigExists() {
+function ensureConfigExists()
+{
     // TODO: implement default configuration file
 }
 
@@ -54,8 +59,10 @@ function ensureMasterDatabaseExists()
         subscription INTEGER,
         status INTEGER,
         email_confirm_code TEXT,
-        created_on INTEGER NOT NULL DEFAULT (unixepoch())
-    ');
+        created_on INTEGER NOT NULL
+    )');
+
+    $db->close();
 }
 
 // TODO: this will need to be moved
@@ -75,7 +82,7 @@ function ensureDatabaseExists($accountNumber)
         zip TEXT,
         phone TEXT,
         active INTEGER,
-        created_on INTEGER NOT NULL DEFAULT (unixepoch())
+        created_on INTEGER NOT NULL
     )');
 
     $db->exec('CREATE TABLE IF NOT EXISTS time_codes (
@@ -85,7 +92,7 @@ function ensureDatabaseExists($accountNumber)
         active INTEGER NOT NULL DEFAULT 1,
         billable INTEGER NOT NULL DEFAULT 0,
         notes TEXT,
-        created_on INTEGER NOT NULL DEFAULT (unixepoch())
+        created_on INTEGER NOT NULL
     )');
 
     $db->exec('CREATE TABLE IF NOT EXISTS customers (
@@ -100,7 +107,7 @@ function ensureDatabaseExists($accountNumber)
         phone TEXT,
         billable INTEGER NOT NULL DEFAULT 0,
         notes TEXT,
-        created_on INTEGER NOT NULL DEFAULT (unixepoch())
+        created_on INTEGER NOT NULL
     )');
 
     $db->exec('CREATE TABLE IF NOT EXISTS users (
@@ -116,21 +123,21 @@ function ensureDatabaseExists($accountNumber)
         role INTEGER,
         active INTEGER NOT NULL DEFAULT 1,
         notes TEXT,
-        created_on INTEGER NOT NULL DEFAULT (unixepoch()),
-        last_login INTEGER DEFAULT (unixepoch())
+        created_on INTEGER NOT NULL,
+        last_login INTEGER
     )');
 
     $db->exec('CREATE TABLE IF NOT EXISTS time_entries (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         user_key INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
         time_code_key INTEGER NOT NULL REFERENCES time_codes(id) ON DELETE CASCADE,
-        start_time INTEGER NOT NULL DEFAULT (unixepoch()),
-        end_time INTEGER NOT NULL DEFAULT (unixepoch()),
+        start_time INTEGER NOT NULL,
+        end_time INTEGER NOT NULL,
         description TEXT,
         billable INTEGER NOT NULL,
         locked INTEGER NOT NULL DEFAULT 0,
-        created_on INTEGER NOT NULL DEFAULT (unixepoch()),
-        updated_on INTEGER NOT NULL DEFAULT (unixepoch())
+        created_on INTEGER NOT NULL,
+        updated_on INTEGER NOT NULL
     )');
 
     $db->exec('CREATE TABLE IF NOT EXISTS payments (
@@ -140,7 +147,7 @@ function ensureDatabaseExists($accountNumber)
         fee NUMERIC NOT NULL,
         total NUMERIC NOT NULL,
         status INTEGER NOT NULL,
-        processed_on INTEGER NOT NULL DEFAULT (unixepoch()),
+        processed_on INTEGER NOT NULL,
     )');
 
     // TODO: subscription_date might not be clear its the date the subscription was charged origionally
@@ -157,14 +164,18 @@ function ensureDatabaseExists($accountNumber)
         key TEXT NOT NULL,
         value TEXT NOT NULL
     )');
+
+    $db->close();
 }
 
 try {
+    printDiagnostics();
     ensureDirectoriesExists();
     ensureConfigExists();
     ensureMasterDatabaseExists();
+    echo 'Setup Complete' . '<br>';
 } catch (Exception $e) {
-    echo 'Error: ' . $e->getMessage();
+    echo 'Error: ' . $e->getMessage() . '<br>';
 } finally {
     if (isset($db)) {
         $db->close();

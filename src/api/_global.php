@@ -41,7 +41,7 @@ if (PHP_OS_FAMILY === 'Linux') {
 // TODO: decide if we want a folder to hold the databases or not
 //define('DB_DIR', DATA_DIR . DIRECTORY_SEPARATOR . 'db');
 define('DB_DIR', DATA_DIR);
-define('MASTER_DB_PATH', DB_DIR . 'master.sqlite');
+define('MASTER_DB_PATH', DB_DIR . DIRECTORY_SEPARATOR . 'master.sqlite');
 
 // enums (we are on php v7 and I prefer this to classes)
 define('SUBSCRIPTION_TRIAL',    1);
@@ -49,6 +49,7 @@ define('SUBSCRIPTION_MONTHLY',  2);
 define('SUBSCRIPTION_ANNUALLY', 3);
 
 define('REGISTRATION_CONFIRMING_EMAIL', 1);
+define('REGISTRATION_EMAIL_CONFIRMED', 2);
 define('REGISTRATION_PENDING_PAYMENT',  2);
 define('REGISTRATION_PAYMENT_SUCCESS',  3);
 define('REGISTRATION_PAYMENT_FAILED',   4);
