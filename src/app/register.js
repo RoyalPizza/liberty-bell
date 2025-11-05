@@ -57,6 +57,7 @@ function companyInputChanged(e) {
 async function registerFormSubmitted(e) {
     e.preventDefault();
 
+    // validate inputs
     const emailInput = document.getElementById('email');
     const emailError = validateEmail(emailInput);
     emailInput.setCustomValidity(emailError);
@@ -69,9 +70,10 @@ async function registerFormSubmitted(e) {
         return;
     }
 
+    // send registration info to server
     const email = emailInput.value.trim();
     const company = companyInput.value.trim();
-    const response = await fetch('api/auth/register.php', {
+    const response = await fetch('api/register/confirm-email.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, company })
@@ -106,7 +108,7 @@ function showStep(step) {
 function setup() {
     document.getElementById('email').addEventListener('input', emailInputChanged);
     document.getElementById('company').addEventListener('input', companyInputChanged);
-    document.getElementById('registerForm_step1').addEventListener('submit', registerFormSubmitted);
+    document.getElementById('register_step2_form').addEventListener('submit', registerFormSubmitted);
     showStep(1);
 }
 
