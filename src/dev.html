@@ -7,6 +7,7 @@
     <title>Dev</title>
     <link rel="stylesheet" href="css/simple.css">
     <link rel="icon" href="assets/favicon.ico">
+    <script src="dev.js"></script>
 </head>
 
 <body>
@@ -22,10 +23,45 @@
         <a>Login</a>
         <a href="app/register.html">Register</a>
         <a href="api/_setup.php">Setup</a>
-        <ul>
-            <li>Refresh Token: go to dev tools and look at cookies. Look for 'refresh-token'.</li>
-            <li>Access Token: go to dev tools and look at cookies. Look for 'access-token'.</li>
-        </ul>
+
+        <h4>Cookies</h4>
+        <button id="getCookiesButton" title="Refreshes the active cookies from the server">Refresh</button>
+        <button id="deleteCookiesButton" title="Requests server to delete all cookies">Delete</button>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 150px;">Name</th>
+                    <th>Value</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Refresh</td>
+                    <td id="refreshTokenCookie">...</td>
+                </tr>
+                <tr>
+                    <td>Access</td>
+                    <td id="accessTokenCookie">...</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h4>Databases</h4>
+        <button id="getDatabasesButton" title="Refreshes the active databases from the server">Refresh</button>
+        <button id="deleteDatabasesButton" title="Requests server to delete all databases and remake master">Delete All</button>
+        <button id="createDatabaseButton" title="Reqeusts server to create a random account database">Create Random Account</button>
+        <table>
+            <thead>
+                <tr>
+                    <th>name</th>
+                    <th>info</th>
+                </tr>
+            </thead>
+            <tbody id="databases">
+
+            </tbody>
+        </table>
+
     </main>
     <footer>
         <p>&copy; Liberty Bell</p>

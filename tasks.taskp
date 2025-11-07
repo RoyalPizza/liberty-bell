@@ -8,7 +8,6 @@
     -- or just have it all on the home page?
     -- do we need a feature page?
     -- basically create a high level outline of what pages we want.
-- convert index.html to a landing page [#699BC]
 - create the navigation & plank pages for public pages  [#52967]
     -- these are the public page that do not require authentication
     -- based on task #C5464
@@ -49,17 +48,32 @@
 
 [ISSUES]
 - // TODO: Not sure I can do this [src/api/auth/logout.php::6]
-- // TODO: call logout.php [src/home.js::1]
-- <!-- TODO: THIS IS NOT IMPLEMENTED --> [src/api/auth/refresh.php::0]
+- // TODO: implement default configuration file [src/api/_utility.php::44]
+- // TODO: add try catch [src/api/_utility.php::68]
+- // TODO: subscription_date might not be clear its the date the subscription was charged origionally [src/api/_utility.php::151]
+- // TODO: update these links [src/api/_global.php::10]
+- // TODO: add CONFIG_DIR path [src/api/_global.php::25]
+- // TODO: add CONFIG_DIR path [src/api/_global.php::31]
+- // TODO: decide if we want a folder to hold the databases or not [src/api/_global.php::40]
+- $method = 'GET'; // TODO: remove when done with dev testing [src/api/dev/db.php::13]
 - // TODO: This is really a developer flag. Find a better way to handle this. [src/api/auth/_auth.php::14]
 - // TODO: implement real key gathering [src/api/auth/_auth.php::27]
 - // TODO: Decide if we want to support url friendly encodings. [src/api/auth/_auth.php::41]
 - // TODO: Decide if we want to support url friendly decodings. [src/api/auth/_auth.php::48]
-- // TODO: return an array of token data + token state here instead. (TokenState, Sub, Exp) [src/api/auth/_auth.php::213]
-- // TODO: return an array of token data + token state here instead. (TokenState, Sub, Exp) [src/api/auth/_auth.php::251]
-- // TODO: Add database checks here to ensure uuid is all good [src/api/auth/_auth.php::292]
-- // TODO: handle this scenario [src/api/auth/_auth.php::297]
-- // TODO: Revaluate this script and how it should be handled. [src/api/_setup.php::1]
+- // TODO: return an array of token data + token state here instead. (TokenState, Sub, Exp) [src/api/auth/_auth.php::191]
+- // TODO: return an array of token data + token state here instead. (TokenState, Sub, Exp) [src/api/auth/_auth.php::229]
+- // TODO: Add database checks here to ensure uuid is all good [src/api/auth/_auth.php::270]
+- // TODO: handle this scenario [src/api/auth/_auth.php::275]
+- <!-- TODO: THIS IS NOT IMPLEMENTED --> [src/api/auth/refresh.php::0]
+- // TODO: add real code validation. Basicaly just sanitizing the input. [src/api/register/confirm-email.php::24]
+- // TODO: remove the confirm code from the return. its for testing only. [src/api/register/confirm-email.php::54]
+- // TODO: send confirmation email to server [src/api/register/start-registration.php::59]
+- // TODO: remove the confirm code from the return. its for testing only. [src/api/register/start-registration.php::61]
+- // TODO: call logout.php [src/app/home.js::1]
+- // TODO: handle this [src/app/register.js::110]
+- // TODO: perform client side validation [src/app/register.js::151]
+- // TODO: handle this [src/app/register.js::167]
+- // TODO: make make this a constant so its more obvious [src/app/register.js::184]
 
 [USERS]
 - royalpizza

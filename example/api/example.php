@@ -8,9 +8,20 @@ $email = $input['email'];
 $company = $input['company'];
 
 // DB creation code would go here
+$db = new Sqlite3(MASTER_DB_PATH, SQLITE3_OPEN_READWRITE | SQLITE3_OPEN_CREATE);
+$db->enableExceptions(true);
+
+$db->exec('CREATE TABLE IF NOT EXISTS example (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        email TEXT
+    )');
+
+$db->close();
 
 // return some JSON to the browser
 echo json_encode([
     'success' => true,
     'message' => 'Database created successfully'
 ]);
+
+echo json_encode(['success' => true]);

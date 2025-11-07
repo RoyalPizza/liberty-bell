@@ -62,8 +62,7 @@ function buildDatabasePath($accountNumber)
 function databaseExists($accountNumber)
 {
     $dbPath = buildDatabasePath($accountNumber);
-    // TODO: check if file exists
-    return false;
+    return file_exists($dbPath);
 }
 
 function getMasterDB()
@@ -77,4 +76,14 @@ function getAccountDB($accountNumber)
     $dbPath = buildDatabasePath($accountNumber);
     $db = new Sqlite3($dbPath, SQLITE3_OPEN_READWRITE);
     return $db;
+}
+
+
+function generateAccountNumber()
+{
+    $accountNumber = '';
+    do {
+        $accountNumber = str_pad(mt_rand(0, 99999), 5, '0', STR_PAD_LEFT);
+    } while (databaseExists($accountNumber));
+    return $accountNumber;
 }

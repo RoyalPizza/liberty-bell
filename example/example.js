@@ -1,14 +1,20 @@
+
+
+
 async function exampleButtonClicked() {
-    const response = await fetch('api/example.php', {
+    const jsondata = JSON.stringify({
+        email: 'heather@evil.com',
+        company: 'clx'
+    });
+
+    const requestdata = {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        body: jsondata
+    };
 
-        // this is how you send data from JS -> PHP
-        body: JSON.stringify({
-            email: 'heather@evil.com',
-            company: 'clx'
-        })
-    });
+    const response = await fetch('api/example.php', requestdata);
+
 
     // just make sure it sent okay
     if (!response.ok) {
