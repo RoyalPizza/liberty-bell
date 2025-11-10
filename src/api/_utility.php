@@ -6,6 +6,14 @@
  */
 
 require_once '_global.php';
+require_once 'db/accounts.php';
+require_once 'db/configurations.php';
+require_once 'db/customers.php';
+require_once 'db/payments.php';
+require_once 'db/subscriptions.php';
+require_once 'db/time-codes.php';
+require_once 'db/time-entries.php';
+require_once 'db/users.php';
 
 // 0755 is a folder permission octal. (rwxr-xr-x)
 DEFINE('DIR_PERMISSIONS', 0755);
@@ -67,111 +75,24 @@ function ensureMasterDatabaseExists()
 
 function ensureAccountDatabaseExists($accountNumber, $email)
 {
-    // TODO: add try catch
+    // create db file
     $dbPath = buildDatabasePath($accountNumber);
     $db = new Sqlite3($dbPath, SQLITE3_OPEN_READWRITE | SQLITE3_OPEN_CREATE);
     $db->enableExceptions(true);
 
-    $db->exec('CREATE TABLE IF NOT EXISTS accounts (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        account_number TEXT,
-        email TEXT UNIQUE NOT NULL,
-        street TEXT,
-        city TEXT,
-        state TEXT,
-        zip TEXT,
-        phone TEXT,
-        active INTEGER NOT NULL DEFAULT 1,
-        created_on INTEGER NOT NULL
-    )');
-
-    $db->exec('CREATE TABLE IF NOT EXISTS time_codes (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        name TEXT NOT NULL,
-        customer_key INTEGER NOT NULL REFERENCES customers(id) ON DELETE CASCADE,
-        active INTEGER NOT NULL DEFAULT 1,
-        billable INTEGER NOT NULL DEFAULT 0,
-        notes TEXT,
-        created_on INTEGER NOT NULL
-    )');
-
-    $db->exec('CREATE TABLE IF NOT EXISTS customers (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        name TEXT NOT NULL,
-        representative TEXT,
-        email TEXT,
-        street TEXT,
-        city TEXT,
-        state TEXT,
-        zip TEXT,
-        phone TEXT,
-        billable INTEGER NOT NULL DEFAULT 0,
-        notes TEXT,
-        created_on INTEGER NOT NULL
-    )');
-
-    $db->exec('CREATE TABLE IF NOT EXISTS users (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        user_number TEXT,
-        email TEXT,
-        first_name TEXT NOT NULL,
-        middle_name TEXT,
-        last_name TEXT NOT NULL,
-        position TEXT,
-        department TEXT,
-        hourly_cost INTEGER,
-        role INTEGER,
-        active INTEGER NOT NULL DEFAULT 1,
-        notes TEXT,
-        created_on INTEGER NOT NULL,
-        last_login INTEGER
-    )');
-
-    $db->exec('CREATE TABLE IF NOT EXISTS time_entries (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        user_key INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-        time_code_key INTEGER NOT NULL REFERENCES time_codes(id) ON DELETE CASCADE,
-        start_time INTEGER NOT NULL,
-        end_time INTEGER NOT NULL,
-        description TEXT,
-        billable INTEGER NOT NULL,
-        locked INTEGER NOT NULL DEFAULT 0,
-        created_on INTEGER NOT NULL,
-        updated_on INTEGER NOT NULL
-    )');
-
-    $db->exec('CREATE TABLE IF NOT EXISTS payments (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        amount NUMERIC NOT NULL,
-        tax NUMERIC NOT NULL,
-        fee NUMERIC NOT NULL,
-        total NUMERIC NOT NULL,
-        status INTEGER NOT NULL,
-        processed_on INTEGER NOT NULL
-    )');
-
-    // TODO: subscription_date might not be clear its the date the subscription was charged origionally
-    $db->exec('CREATE TABLE IF NOT EXISTS subscriptions (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        interval INTEGER NOT NULL,
-        auto_renew INTEGER NOT NULL DEFAULT 1,
-        active INTEGER NOT NULL DEFAULT 1,
-        subscription_date INTEGER NOT NULL
-    )');
-
-    $db->exec('CREATE TABLE IF NOT EXISTS configurations (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        key TEXT NOT NULL,
-        value TEXT NOT NULL
-    )');
-
-    // insert the account info
-    $stmt = $db->prepare('INSERT INTO accounts (account_number, email, created_on) VALUES (:account_number, :email, :created_on)');
-    $stmt->bindValue(':account_number', $accountNumber, SQLITE3_TEXT);
-    $stmt->bindValue(':email', $email, SQLITE3_TEXT);
-    $stmt->bindValue(':created_on', time(), SQLITE3_INTEGER);
-    $stmt->execute();
-
+    // add all tables
+    ensureAccountsTableExists($db);
+    ensureConfigurationsTableExists($db);
+    ensureSubscriptionsTableExists($db);
+    ensurePaymentsTableExists($db);
+    ensureCustomersTableExists($db);
+    ensureTimeCodesTableExists($db);
+    ensureUserTableExists($db);
+    ensureTimeEntriesTableExists($db);
     $db->close();
+
+    // ensure org account info is entered
+    createAccount($accountNumber, $email);
+
     return true;
 }

@@ -54,6 +54,11 @@ define('REGISTRATION_PENDING_PAYMENT',  2);
 define('REGISTRATION_PAYMENT_SUCCESS',  3);
 define('REGISTRATION_PAYMENT_FAILED',   4);
 
+function generateUID() {
+    $id = substr(bin2hex(random_bytes(8)), 0, 16);
+    return $id;
+}
+
 function buildDatabasePath($accountNumber)
 {
     return (DB_DIR . DIRECTORY_SEPARATOR . $accountNumber . '.sqlite');

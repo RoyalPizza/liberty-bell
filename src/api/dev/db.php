@@ -42,6 +42,7 @@ function getDatabseInfo($dbname)
             $time = gmdate('Y-m-d H:i:s', $row['created_on']);
             $info = $row['email'] . ', ' . $time;
         }
+        $result->finalize();
         $db->close();
         return $info;
     }
@@ -92,6 +93,7 @@ else if ($method === 'DELETE') {
 
 // generates a new random account database
 else if ($method === 'POST') {
+    // TODO: change this to not look like "users" and be orgs instead
     $accountNumber = generateAccountNumber();
     $onePieceEmails = [
         'threeswords@goingmerry.com',        // Zoro
@@ -109,5 +111,10 @@ else if ($method === 'POST') {
     $ok = ensureAccountDatabaseExists($accountNumber, $email);
     if (!$ok) error_log('account: ' . $accountNumber . ' email: ' . $email);
     http_response_code($ok ? 205 : 500);
+    exit;
+}
+
+else {
+    http_response_code(405);
     exit;
 }

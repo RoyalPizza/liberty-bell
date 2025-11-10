@@ -31,3 +31,8 @@ else if ($method === 'DELETE') {
     http_response_code(205);
     exit;
 }
+
+else {
+    http_response_code(405);
+    exit;
+}

@@ -112,6 +112,33 @@ async function createDatabase() {
     await loadDatabases();
 }
 
+async function loadDirectories() {
+    const requestdata = {
+        method: 'GET'
+    };
+
+    try {
+        const response = await fetch('api/dev/directories.php', requestdata);
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
+        const directories = await response.json();
+        if (!directories) {
+            throw new Error(`failed to deserialize directories.`);
+        }
+
+        const dirList = document.getElementById("directories");
+        dirList.innerHTML = "";
+        for (const directory of directories) {
+            const li = document.createElement("li");
+            li.innerHTML = directory;
+            dirList.appendChild(li);
+        }
+    } catch (error) {
+        console.error('Failed to get directories: ', error);
+    }
+}
 
 function setup() {
     document.getElementById("getCookiesButton").addEventListener("click", loadCookies);
@@ -121,6 +148,7 @@ function setup() {
     document.getElementById("createDatabaseButton").addEventListener("click", createDatabase);
     loadCookies();
     loadDatabases();
+    loadDirectories();
 }
 
 document.addEventListener('DOMContentLoaded', setup);
