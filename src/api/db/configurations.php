@@ -20,33 +20,29 @@ function ensureConfigurationsTableExists(SQLite3 $db)
     )');
 }
 
-function getConfiguration(SQLite3 $db, string $publicId)
+function getConfiguration(SQLite3 $db, string $publicId): ?array
 {
-    $stmt = $db->prepare('SELECT key, value FROM configurations WHERE public_id = :public_id LIMIT 1');
-    $result = $stmt->execute([':public_id' => $publicId]);
+    $stmt = $db->prepare('SELECT public_id, key, value FROM configurations WHERE public_id = :public_id LIMIT 1');
+    $stmt->bindValue(':public_id', $publicId, SQLITE3_TEXT);
+    $result = $stmt->execute();
     $row = $result->fetchArray(SQLITE3_ASSOC);
     $result->finalize();
-
-    if (!$row) {
-        return null;
-    }
-
-    return ['public_id' => $publicId, 'key' => $row['key'], 'value' => $row['value']];
+    return $row ?: null;
 }
 
-function getAllConfigurations(SQLite3 $db)
+function getAllConfigurations(SQLite3 $db): array
 {
     $configs = [];
     $result = $db->query('SELECT public_id, key, value FROM configurations');
     while ($row = $result->fetchArray(SQLITE3_ASSOC)) {
-        $configs[] = ['public_id' => $row['public_id'], 'key' => $row['key'], 'value' => $row['value']];
+        $configs[] = $row;
     }
     $result->finalize();
 
     return $configs;
 }
 
-function createConfiguration(SQLite3 $db, string $key, string $value)
+function createConfiguration(SQLite3 $db, string $key, string $value): string
 {
     $publicId = generateUID();
 
@@ -55,6 +51,8 @@ function createConfiguration(SQLite3 $db, string $key, string $value)
     $stmt->bindValue(':key', $key, SQLITE3_TEXT);
     $stmt->bindValue(':value', $value, SQLITE3_TEXT);
     $stmt->execute();
+    
+    return $publicId;
 }
 
 function updateConfiguration(SQLITE3 $db, string $publicId, string $value)
@@ -63,7 +61,4 @@ function updateConfiguration(SQLITE3 $db, string $publicId, string $value)
     $stmt->bindValue(':public_id', $publicId, SQLITE3_TEXT);
     $stmt->bindValue(':value', $value, SQLITE3_TEXT);
     $stmt->execute();
-
-    $db->close();
-    return true;
 }

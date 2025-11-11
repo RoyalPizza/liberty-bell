@@ -32,6 +32,11 @@ function getAccount(SQLite3 $db): ?array
     $result = $stmt->execute();
     $row = $result->fetchArray(SQLITE3_ASSOC);
     $result->finalize();
+
+    if ($row) {
+        $row['active'] = (bool)$row['active'];
+    }
+
     return $row;
 }
 
