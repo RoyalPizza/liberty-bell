@@ -7,7 +7,7 @@
  * DELETE is not allowed.
  */
 
-require_once '../_global.php';
+require_once __DIR__ . '/../_global.php';
 
 function ensureAccountsTableExists(SQLite3 $db)
 {

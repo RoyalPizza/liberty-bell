@@ -7,6 +7,8 @@
  * DELETE is not allowed.
  */
 
+require_once __DIR__ . '/../_global.php';
+
 function ensureSubscriptionsTableExists($db)
 {
     // TODO: subscription_date might not be clear its the date the subscription was charged origionally

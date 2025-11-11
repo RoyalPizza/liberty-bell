@@ -7,6 +7,8 @@
  * DELETE is not allowed.
  */
 
+require_once __DIR__ . '/../_global.php';
+
 function ensurePaymentsTableExists($db)
 {
     $db->exec('CREATE TABLE IF NOT EXISTS payments (

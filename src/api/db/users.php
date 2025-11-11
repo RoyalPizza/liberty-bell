@@ -6,6 +6,8 @@
  * The db operations for users SQLITE3.
  */
 
+require_once __DIR__ . '/../_global.php';
+
 function ensureUserTableExists($db)
 {
     $db->exec('CREATE TABLE IF NOT EXISTS users (
@@ -17,7 +19,7 @@ function ensureUserTableExists($db)
         last_name TEXT,
         position TEXT,
         department TEXT,
-        hourly_cost REAL NOT NULL 0,
+        hourly_cost REAL NOT NULL DEFAULT 0,
         role INTEGER NOT NULL,
         active INTEGER NOT NULL DEFAULT 1,
         notes TEXT,

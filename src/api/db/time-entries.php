@@ -6,7 +6,7 @@
  * The db operations for time-entries using SQLITE3.
  */
 
-require_once '../_global.php';
+require_once __DIR__ . '/../_global.php';
 
 function ensureTimeEntriesTableExists($db)
 {

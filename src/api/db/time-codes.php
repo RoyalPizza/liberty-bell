@@ -1,12 +1,12 @@
 <?php
 
-use Dom\Sqlite;
-
 /**
  * api/db/time-codes.php
  * 
  * The db operations for time-codes.
  */
+
+require_once __DIR__ . '/../_global.php';
 
 function ensureTimeCodesTableExists($db)
 {
