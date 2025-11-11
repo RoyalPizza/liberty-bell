@@ -8,7 +8,7 @@
 
 require_once '../_global.php';
 
-function ensureCustomersTableExists($db)
+function ensureCustomersTableExists(SQLite3 $db)
 {
     $db->exec('CREATE TABLE IF NOT EXISTS customers (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -27,16 +27,12 @@ function ensureCustomersTableExists($db)
     )');
 }
 
-function getCustomer($accountNumber, $publicId)
+function getCustomer(SQLite3 $db, string $publicId): ?array
 {
-    $db = getAccountDB($accountNumber);
-
-    // fetch single customer
     $stmt = $db->prepare('SELECT name, representative, email, street, city, state, zip, phone, bilable, notes, created_on FROM customers WHERE public_id = :public_id LIMIT 1');
     $result = $stmt->execute([':public_id' => $publicId]);
     $row = $result->fetchArray(SQLITE3_ASSOC);
     $result->finalize();
-    $db->close();
 
     if (!$row) {
         return null;
@@ -58,19 +54,15 @@ function getCustomer($accountNumber, $publicId)
     ];
 }
 
-function createCustomer($accountNumber, $name, $representative, $email, $street, $city, $state, $zip, $phone, $billable, $notes)
+function createCustomer(SQLite3 $db, string $name, ?string $representative, ?string $email, ?string $street, ?string $city, ?string $state, ?string $zip, ?string $phone, bool $billable, ?string $notes)
 {
-    $db = getAccountDB($accountNumber);
-
-    // ensure customer name doesnt already exist
     $stmt = $db->prepare("SELECT name FROM customers WHERE name = :name LIMIT 1");
     $stmt->bindValue(':name', $name, SQLITE3_TEXT);
     $result = $stmt->execute();
     $row = $result->fetchArray();
     $result->finalize();
     if ($row) {
-        $db->close();
-        return false;
+        // TODO: throw an excpetion
     }
 
     // create a unique ID
@@ -91,8 +83,6 @@ function createCustomer($accountNumber, $name, $representative, $email, $street,
     $stmt->bindValue(':notes', $notes, SQLITE3_TEXT);
     $stmt->bindValue(':created_on', time(), SQLITE3_INTEGER);
     $stmt->execute();
-
-    $db->close();
     return true;
 }
 

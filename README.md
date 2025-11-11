@@ -8,6 +8,7 @@ These notes are for a linux debian/ubuntu enviroment.
 
 ## Install
 To run this project, ensure that php & php-sqlite3 are installed.
+Requries PHP 7.4 minimum because we use the type hints from 7.4.
 
 ```bash
 sudo apt install php php-sqlite3
