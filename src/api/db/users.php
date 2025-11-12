@@ -67,11 +67,11 @@ function getAllUsers(SQLite3 $db): array
     return $users;
 }
 
-function createUser(SQLite3 $db, string $email, string $firstName, ?string $middleName, ?string $lastName, ?string $position, ?string $department, int $hourlyCost, int $role, ?string $notes): string
+function createUser(SQLite3 $db, string $email, string $firstName, ?string $middleName, ?string $lastName, ?string $position, ?string $department, float $hourlyCost, int $role, ?string $notes): string
 {
     $publicId = generateUID();
 
-    $stmt = $db->prepare('INSERT INTO accounts (public_id, email, first_name, middle_name, last_name, position, department, hourly_cost, role, notes, created_on)
+    $stmt = $db->prepare('INSERT INTO users (public_id, email, first_name, middle_name, last_name, position, department, hourly_cost, role, notes, created_on)
      VALUES (:public_id, :email, :first_name, :middle_name, :last_name, :position, :department, :hourly_cost, :role, :notes, :created_on)');
     $stmt->bindValue(':public_id', $publicId, SQLITE3_TEXT);
     $stmt->bindValue(':email', $email, SQLITE3_TEXT);

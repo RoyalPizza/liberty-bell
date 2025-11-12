@@ -18,7 +18,7 @@ try {
     echo 'Configs Setup' . '<br>';
     ensureMasterDatabaseExists();
     echo 'Master DB Setup' . '<br>';
-    ensureAccountDatabaseExists("12345", "example@email.com");
+    ensureAccountDatabaseExists(DEV_ACCOUNT_NUMBER, DEV_USER_EMAIL);
     echo 'Setup Complete' . '<br>';
 } catch (Exception $e) {
     echo 'Error: ' . $e->getMessage() . '<br>';

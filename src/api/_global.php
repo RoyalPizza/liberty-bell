@@ -56,6 +56,15 @@ define('REGISTRATION_PAYMENT_FAILED',   4);
 
 define('SQLITE_CONSTRAINT_UNIQUE', 2067);
 
+define('DEV_ACCOUNT_NUMBER', "12345");
+define('DEV_USER_EMAIL', "example@example.com");
+
+const ROLES = [
+    'user'  => 1,
+    'admin' => 2,
+    'manager' => 3,
+];
+
 function generateUID() {
     $id = substr(bin2hex(random_bytes(8)), 0, 16);
     return $id;
@@ -78,7 +87,7 @@ function getMasterDB()
     return $db;
 }
 
-function getAccountDB($accountNumber)
+function getAccountDB($accountNumber): SQLite3
 {
     $dbPath = buildDatabasePath($accountNumber);
     $db = new Sqlite3($dbPath, SQLITE3_OPEN_READWRITE);

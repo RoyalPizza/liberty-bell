@@ -74,8 +74,6 @@ function ensureMasterDatabaseExists()
 
 function ensureAccountDatabaseExists($accountNumber, $email)
 {
-    $accountNumber = generateAccountNumber();
-
     // create db file
     $dbPath = buildDatabasePath($accountNumber);
     $db = new Sqlite3($dbPath, SQLITE3_OPEN_READWRITE | SQLITE3_OPEN_CREATE);

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Admin User Creation</title>
+    <link rel="stylesheet" href="../css/simple.css">
+    <script src="admin_user_creation.js" defer></script>
+</head>
+
+<body>
+    <!-- TOOD: add nav frame here -->
+     
+    <h1 style="text-align: center;"> User Account Creation</h1>
+
+    <!-- using JS to send the data so no action here -->
+    <form id="userCreationForm">
+        <table>
+            <tr>
+                <td><label for="role">User Role</label></td>
+                <td>
+                    <select id="role" name="role" required>
+                        <option value="" disabled selected>Select a role</option>
+                        <option value="admin">Admin</option>
+                        <option value="manager">Manager</option>
+                        <option value="user">User</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td><label for="userID">User ID</label></td>
+                <td><input type="text" id="userID" name="userID" placeholder="Type if existing"></td>
+            </tr>
+            <tr>
+                <td><label for="email">Email</label></td>
+                <td><input type="email" id="email" name="email" placeholder="example@example.com" required></td>
+            </tr>
+            <tr>
+                <td><label for="firstName">First Name</label></td>
+                <td><input type="text" id="firstName" name="firstName" placeholder="Joe" required></td>
+            </tr>
+            <tr>
+                <td><label for="middleName">Middle Name</label></td>
+                <td><input type="text" id="middleName" name="middleName" placeholder="(optional)"></td>
+            </tr>
+            <tr>
+                <td><label for="lastName">Last Name</label></td>
+                <td><input type="text" id="lastName" name="lastName" placeholder="Shmoe"></td>
+            </tr>
+            <tr>
+                <td><label for="position">Position</label></td>
+                <td><input type="text" id="position" name="position" placeholder="HR Gremlin Catbert's Assistant"></td>
+            </tr>
+            <tr>
+                <td><label for="department">Department</label></td>
+                <td><input type="text" id="department" name="department" placeholder="HR"></td>
+            </tr>
+            <tr>
+                <td><label for="hourlyCost">Hourly Cost</label></td>
+                <td><input type="number" id="hourlyCost" name="hourlyCost" placeholder="" min="0" value="0" required></td>
+            </tr>
+            <tr>
+                <td><label for="notes">Notes</label></td>
+                <td> <textarea id="notes" name="notes" rows="4" cols="50"
+                        placeholder="Type stuff here, lots of stuff and potentially things."></textarea></td>
+            </tr>
+        </table>
+        <button type="submit">Submit</button>
+    </form>
+
+</body>
+
+</html>
