@@ -1,0 +1,20 @@
+# Third-party reference documents. docs/download.ps1 creates
+# the folder and fills it. Never committed.
+docs/downloaded/
+
+# Runtime data (database, logs) and local config with secrets.
+data/
+config/config.ini
+
+# SQLite files left by testing.
+*.db
+*.sqlite
+*.sqlite3
+*-wal
+*-shm
+*-journal
+
+# OS junk.
+Thumbs.db
+desktop.ini
+.DS_Store

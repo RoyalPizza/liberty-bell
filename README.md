@@ -23,8 +23,11 @@ src/
     users/
       whoami.php      GET -> {email} of the logged in user (401 if not logged in)
   archive/            old config kept for reference (nginx)
-DESIGN.md             authentication and database design notes
-tasks.taskp           task list / roadmap (Taskpiea format)
+docs/
+  design.md           product overview, pages, authentication and database design
+  TASKS.md            task list: bugs, security, decisions, features by version, chores
+  downloaded.md       index of third-party reference docs (PSR, MDN, OWASP, RFCs, SQLite, PHP)
+  download.ps1        fetches those docs into docs/downloaded/ (git-ignored)
 start-php.sh          starts the dev server and opens a browser
 ```
 
@@ -38,7 +41,7 @@ To run this project, ensure that php & php-sqlite3 are installed.
 sudo apt install php php-sqlite3
 ```
 
-Recommended vscode extensions are listed in `.vscode/extensions.json` (PHP Intelephense, vscode-icons, and Taskpiea for `tasks.taskp`).
+Recommended vscode extensions are listed in `.vscode/extensions.json` (PHP Intelephense, vscode-icons, and Taskpiea).
 
 ## Run
 To run the project, start the php dev server, then go to localhost:8000 in your browser.
@@ -78,12 +81,12 @@ Authentication is stateless and uses two JWTs (HS256) stored in HTTP-only cookie
 - **accessToken**: short lived. Checked on every protected API call.
 - **refreshToken**: long lived (14 days). Used to issue a new access token when the current one is about to expire.
 
-Passwords are hashed with bcrypt and must be 12-128 characters with no spaces. See `DESIGN.md` for more on the design.
+Passwords are hashed with bcrypt and must be 12-128 characters with no spaces. See `docs/design.md` for more on the design.
 
 *Note: the token signing secret is currently hard coded in `_auth.php` and the access token timeout is set very low for testing. Do not deploy this as-is.*
 
 # Roadmap
-The full task list lives in `tasks.taskp`. At a high level:
+The full task list lives in `docs/TASKS.md`. At a high level:
 
 - **v0.1** base + account creation
 - **v0.2** authentication

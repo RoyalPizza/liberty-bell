@@ -1,8 +1,38 @@
+# Liberty Bell Design
+
+## Overview
+Liberty Bell is a time tracking website for small companies. A company (organization) signs up for an account. Admins add employees and billing codes. Employees log time entries against billing codes. Admins run reports and bill customers from them.
+
+Built to the [web standards](https://github.com/RoyalPizza/dev-standards/tree/main/web): static HTML pages, vanilla JS, a procedural PHP JSON API, and SQLite.
+
+## Tenancy
+Each organization account gets its own SQLite database file. A small shared database holds only what is needed to find an account: users' login emails, password hashes, and which account they belong to. The account number goes in the token, so each API call opens the right database without a lookup.
+
+## Pages
+| Page | Who | Purpose |
+|------|-----|---------|
+| Landing (`index.html`) | Public | What the product is, pricing, sign up / log in links |
+| Register | Public | Create an organization account and its first admin |
+| Login | Public | Log in |
+| Home | Employee | Landing page after login |
+| Time entry | Employee | Log and edit own time entries |
+| Admin: employees | Admin | Add, edit, disable employees |
+| Admin: billing codes | Admin | Add, edit, close billing codes |
+| Admin: customers | Admin | Customer billing details |
+| Reports | Admin | Time by employee, billing code, customer, date range |
+| Account settings | Admin | Organization info, configuration, subscription |
+
 # Authentication Design
 ## Tokens (JWT)
 We will use stateless authentication with tokens. This avoids a database check on every transaction. This scales better and is rather simple to implement. But it does requrie two tokens: refresh token and access token.
     - refresh token: the long lived token. Last however long we want. 90 days. 180 days. whatever we want.
     - access token: refreshes every 15 minutes. This is basically reconfirms the user still has access to the system every 15 minutes. 
+
+## Current Implementation
+- Both tokens are HS256 JWTs (`sub` = user id, `exp`), stored in `HttpOnly` cookies named `accessToken` and `refreshToken`.
+- Access token lifetime is 60 seconds (a testing value; the target is 15 minutes). Refresh token lifetime is 14 days.
+- On a protected API call, if the access token is within 10 seconds of expiring and the refresh token is valid, the server issues a new access token.
+- Known gaps are tracked in `TASKS.md` (refresh after expiry, signing secret, constant-time compare).
 
 # DB Design
 ## Employee
