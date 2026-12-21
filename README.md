@@ -4,6 +4,7 @@ A simple time tracking website.
 Liberty Bell is built with plain PHP, SQLite, and vanilla HTML/JS/CSS. There is no framework and no build step. The project is early in development: account creation, login, and token based authentication are in place, with known bugs listed under [Status](#status). Time entry, administration, and reporting are planned (see [Roadmap](#roadmap)).
 
 ## Screenshots
+These were taken before the `registration` branch was merged, so newer pages (pricing, admin, sign-up flow) are not shown.
 Login page:
 
 ![Login page](docs/screenshots/login.png)
@@ -17,8 +18,8 @@ The pages are unstyled apart from [Simple.css](https://simplecss.org/). UI work 
 ## Status
 What works today:
 
-- Register an account (`register.html`).
-- Log in (`login.html`) and see the home page with the logged in user's email.
+- Register an account (`app/register.html`).
+- Log in (`app/login.html`) and see the home page with the logged in user's email.
 - Log out.
 
 Known problems (full list in [`docs/TASKS.md`](docs/TASKS.md)):
@@ -33,28 +34,32 @@ This is not ready to deploy. In particular, the JWT signing secret in `src/api/a
 # Project Layout
 ```
 src/
-  index.html, login.html, register.html, home.html   pages
-  login.js, register.js, home.js                     page scripts
-  simple.css                                         stylesheet
+  index.html, about.html, pricing.html, support.html   public pages
+  dev.html, dev.js     developer page: cookies, database, directories
+  app/                 pages that need an account: login, register, home, admin home,
+                       admin user creation (each .html with its .js)
+  css/simple.css       stylesheet
+  assets/              icons
   api/
-    _global.php       shared constants (product name, routes, data/db/log paths)
-    _setup.php        creates the data folders and the sqlite database
-    auth/
-      _auth.php       JWT building/parsing, cookies, input validation
-      login.php       POST {email, password} -> sets auth cookies
-      register.php    POST {email, password} -> creates user, sets auth cookies
-      logout.php      clears auth cookies, redirects to login
-      refresh.php     not implemented yet
-    users/
-      whoami.php      GET -> {email} of the logged in user (401 if not logged in)
-  archive/            old config kept for reference (nginx)
+    _global.php        shared constants (product name, routes, data/db/log paths)
+    _setup.php         creates the data folders and the sqlite databases
+    _utility.php, _validate.php   shared helpers and input validation
+    auth/              login, logout, register, refresh (not implemented), JWT and cookies
+    register/          sign-up flow: start registration, confirm email, payment (stub), finish
+    admin/users.php    admin user management
+    db/                data access: users, accounts, configurations, subscriptions,
+                       payments, time codes, time entries
+    dev/               developer endpoints behind dev.html
+    users/whoami.php   GET -> {email} of the logged in user (401 if not logged in)
 docs/
-  design.md           product overview, pages, authentication and database design
-  TASKS.md            task list: bugs, security, decisions, features by version, chores
-  downloaded.md       index of third-party reference docs (PSR, MDN, OWASP, RFCs, SQLite, PHP)
-  download.ps1        fetches those docs into docs/downloaded/ (git-ignored)
-  screenshots/        images used in this README
-start-php.sh          starts the dev server and opens a browser
+  design.md            product overview, pages, folder structure, authentication and database design
+  TASKS.md             task list: bugs, security, decisions, features by version, chores
+  downloaded.md        index of third-party reference docs (PSR, MDN, OWASP, RFCs, SQLite, PHP)
+  download.ps1         fetches those docs into docs/downloaded/ (git-ignored)
+  screenshots/         images used in this README
+example/               small PHP/JS example
+knowledge/             setup notes (Linux)
+start-php.sh           starts the dev server and opens a browser
 ```
 
 # Development Environment

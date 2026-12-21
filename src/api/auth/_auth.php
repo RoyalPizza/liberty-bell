@@ -76,28 +76,6 @@ function validateEmailInput($email)
     return ['valid' => true, 'message' => 'Email is valid'];
 }
 
-/**
- * Validates a password input.
- * Expects a trimmed string and checks for emptiness, length, and no spaces.
- * Returns an array indicating validity and an error message if invalid.
- *
- * @param string $password The password to validate
- * @return array ['valid' => bool, 'message' => string]
- */
-function validatePasswordInput($password)
-{
-    if (empty($password)) {
-        return ['valid' => false, 'message' => 'Password is required.'];
-    } elseif (strlen($password) < 12) {
-        return ['valid' => false, 'message' => 'Password must be at least 12 characters long.'];
-    } elseif (strlen($password) > 128) {
-        return ['valid' => false, 'message' => 'Password must be 128 characters or fewer.'];
-    } elseif (preg_match('/\s/', $password)) {
-        return ['valid' => false, 'message' => 'Password must not contain spaces.'];
-    }
-
-    return ['valid' => true, 'message' => 'Password is valid.'];
-}
 
 /**
  * Builds a JWT access token for a user.

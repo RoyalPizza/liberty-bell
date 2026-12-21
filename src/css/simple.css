@@ -1,3 +1,6 @@
+/* app.css */
+.hidden { display: none; }
+
 /* https://simplecss.org/ */
 /* Set the global variables for everything. Change these to use your own fonts and colours. */
 :root {
@@ -30,8 +33,9 @@
   --disabled: #efefef;
 }
 
+/* I commented out the dark theme for now, but we can easily re-enable it. */
 /* Dark theme */
-@media (prefers-color-scheme: dark) {
+/*@media (prefers-color-scheme: dark) {
   :root {
     --bg: #212121;
     --accent-bg: #2b2b2b;
@@ -49,7 +53,7 @@
   video {
     opacity: 0.6;
   }
-}
+}*/
 
 html {
   /* Set the font globally */
@@ -67,7 +71,8 @@ body {
   flex-direction: column;
   flex: 1;
   margin: 0 auto;
-  max-width: 45rem;
+  /* TODO: This causes tables to never go full width. Maybe override for just those? */
+  /* max-width: 45rem;  */
   padding: 0 0.5rem;
   overflow-x: hidden;
   word-break: break-word;
@@ -79,7 +84,7 @@ header {
   background: var(--accent-bg);
   border-bottom: 1px solid var(--border);
   text-align: center;
-  padding: 2rem 0.5rem;
+  padding: 1rem 0.5rem;
   width: 100vw;
   position: relative;
   box-sizing: border-box;

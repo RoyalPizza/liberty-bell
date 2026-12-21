@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Register</title>
+    <link rel="stylesheet" href="../css/simple.css">
+    <link rel="icon" href="../assets/favicon.ico">
+    <script src="register.js"></script>
+</head>
+
+<body>
+    <main>
+        <div id="register_step1">
+            <form id="register_step1_form">
+                <p>confirm pricing</p>
+                <input type="radio" id="trial" name="pricing" value="Trial">
+                <label for="trial">Trial</label>
+                <input type="radio" id="monthly" name="pricing" value="Monthly" checked>
+                <label for="monthly">Monthly</label>
+                <input type="radio" id="annually" name="pricing" value="Anually">
+                <label for="annually">Annually</label>
+                <br>
+                <button type="submit">Next</button>
+            </form>
+        </div>
+
+        <div id="register_step2" class="hidden">
+            <form id="register_step2_form">
+                <input type="email" id="email" name="email" placeholder="Email" maxlength="254" required>
+                <input type="text" id="company" name="company" placeholder="Company" required>
+                <br>
+                <button type="submit">Next</button>
+            </form>
+        </div>
+
+        <div id="register_step3" class="hidden">
+            <form id="register_step3_form">
+                <p>confirm email with code</p>
+            <input type="text" id="email_code" name="email_code" placeholder="Enter 6-digit code" maxlength="6"
+                required>
+            <br>
+            <button type="submit">Next</button>
+            </form>
+            
+        </div>
+
+        <div id="register_step4" class="hidden">
+            <p>redirecting to payment screen...</p>
+            <br>
+            <button>Next</button>
+        </div>
+
+    </main>
+</body>
+
+</html>

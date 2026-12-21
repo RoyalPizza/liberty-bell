@@ -1,0 +1,89 @@
+[TASKS]
+-- v0.1 (base + account creation)
+-- the goal of this version is to implement a basic home page system
+-- and to add the UI for basic account creation. This will not support
+-- logging in with that account yet, but it will make the DB and such.
+- create a high level design for the website [#C5464]
+    -- do we need a navbar for pricing and signup?
+    -- or just have it all on the home page?
+    -- do we need a feature page?
+    -- basically create a high level outline of what pages we want.
+- create the navigation & plank pages for public pages  [#52967]
+    -- these are the public page that do not require authentication
+    -- based on task #C5464
+- remove nginx configuration  [#16B34]
+- decide on authentication method [#2C755]
+    -- do we want to have a password system? or no password system?
+- decide if we need auto logout [#56C15]
+    -- if we do not need auto logout, this simplifies client code alot
+- create html page for account creation. [#C4CED]
+- implement _setup.php call off account creation [#47617]
+
+-- v0.2 (authentication)
+-- the goal of this version is to update the login and authentication code
+-- to use the new account system (and its linked databases)
+- update authentication to support client side token refresh [#A9141]
+- add client side auto logout [#E73B3]
+- add account number to token [#0101E]
+- add support for connecting to a sqlite db based on account number [#C2A34]
+
+-- v0.3 (administration)
+-- the goal of this version is to add the administration pages for configuring
+-- employees and any other admin items.
+- create employees [#D5876]
+
+-- v0.4 (time entry)
+-- the goal of this version is to add the page for employees to login and log time.
+
+-- v0.5 (ui polish)
+-- the goal of this version is to make the UI nicer. Add CSS and such.
+- come up with product name [#76476]
+- come up with icon for product [#5610E]
+
+-- v0.6 (reporting)
+-- the goal of this version is to make the systems for running reports
+
+-- v0.7 (cloud hosting testing)
+-- the goal of this version is to host the project on a free cloud host for testing
+
+[ISSUES]
+- // TODO: Not sure I can do this [src/api/auth/logout.php::6]
+- // TODO: implement default configuration file [src/api/_utility.php::44]
+- // TODO: add try catch [src/api/_utility.php::68]
+- // TODO: subscription_date might not be clear its the date the subscription was charged origionally [src/api/_utility.php::151]
+- // TODO: update these links [src/api/_global.php::10]
+- // TODO: add CONFIG_DIR path [src/api/_global.php::25]
+- // TODO: add CONFIG_DIR path [src/api/_global.php::31]
+- // TODO: decide if we want a folder to hold the databases or not [src/api/_global.php::40]
+- $method = 'GET'; // TODO: remove when done with dev testing [src/api/dev/db.php::13]
+- // TODO: This is really a developer flag. Find a better way to handle this. [src/api/auth/_auth.php::14]
+- // TODO: implement real key gathering [src/api/auth/_auth.php::27]
+- // TODO: Decide if we want to support url friendly encodings. [src/api/auth/_auth.php::41]
+- // TODO: Decide if we want to support url friendly decodings. [src/api/auth/_auth.php::48]
+- // TODO: return an array of token data + token state here instead. (TokenState, Sub, Exp) [src/api/auth/_auth.php::191]
+- // TODO: return an array of token data + token state here instead. (TokenState, Sub, Exp) [src/api/auth/_auth.php::229]
+- // TODO: Add database checks here to ensure uuid is all good [src/api/auth/_auth.php::270]
+- // TODO: handle this scenario [src/api/auth/_auth.php::275]
+- <!-- TODO: THIS IS NOT IMPLEMENTED --> [src/api/auth/refresh.php::0]
+- // TODO: add real code validation. Basicaly just sanitizing the input. [src/api/register/confirm-email.php::24]
+- // TODO: remove the confirm code from the return. its for testing only. [src/api/register/confirm-email.php::54]
+- // TODO: send confirmation email to server [src/api/register/start-registration.php::59]
+- // TODO: remove the confirm code from the return. its for testing only. [src/api/register/start-registration.php::61]
+- // TODO: call logout.php [src/app/home.js::1]
+- // TODO: handle this [src/app/register.js::110]
+- // TODO: perform client side validation [src/app/register.js::151]
+- // TODO: handle this [src/app/register.js::167]
+- // TODO: make make this a constant so its more obvious [src/app/register.js::184]
+
+[USERS]
+- royalpizza
+- tim
+
+[SETTINGS]
+Scanner.Keyword: TODO
+Scanner.Keyword: FIXME
+Scanner.Keyword: BUG
+Scanner.Exclude: *.md
+Scanner.Exclude: *.taskp
+Scanner.Exclude: .git
+Scanner.Exclude: .vscode

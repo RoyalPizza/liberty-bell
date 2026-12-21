@@ -1,0 +1,74 @@
+<!-- This is a temporary file for misc functions related to development. -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Dev</title>
+    <link rel="stylesheet" href="css/simple.css">
+    <link rel="icon" href="assets/favicon.ico">
+    <script src="dev.js"></script>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="pricing.html">Pricing</a>
+            <a href="about.html">About</a>
+            <a href="support.html">Support</a>
+        </nav>
+    </header>
+    <main>
+        <a>Login</a>
+        <a href="app/register.html">Register</a>
+        <a href="api/_setup.php">Setup</a>
+
+        <h4>Cookies</h4>
+        <button id="getCookiesButton" title="Refreshes the active cookies from the server">Refresh</button>
+        <button id="deleteCookiesButton" title="Requests server to delete all cookies">Delete</button>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 150px;">Name</th>
+                    <th>Value</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Refresh</td>
+                    <td id="refreshTokenCookie">...</td>
+                </tr>
+                <tr>
+                    <td>Access</td>
+                    <td id="accessTokenCookie">...</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h4>Databases</h4>
+        <button id="getDatabasesButton" title="Refreshes the active databases from the server">Refresh</button>
+        <button id="deleteDatabasesButton" title="Requests server to delete all databases and remake master">Delete All</button>
+        <button id="createDatabaseButton" title="Reqeusts server to create a random account database">Create Random Account</button>
+        <table>
+            <thead>
+                <tr>
+                    <th>name</th>
+                    <th>info</th>
+                </tr>
+            </thead>
+            <tbody id="databases">
+
+            </tbody>
+        </table>
+        
+        <h5>Directories</h5>
+        <ul id="directories"></ul>
+
+    </main>
+    <footer>
+        <p>&copy; Liberty Bell</p>
+    </footer>
+</body>
+
+</html>
