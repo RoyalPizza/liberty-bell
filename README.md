@@ -1,9 +1,34 @@
 # Liberty Bell
 A simple time tracking website.
 
-*Note: In vscode, use ctrl+shift+v to view this markdown. Or press the icon in the top right of vscode.*
+Liberty Bell is built with plain PHP, SQLite, and vanilla HTML/JS/CSS. There is no framework and no build step. The project is early in development: account creation, login, and token based authentication are in place, with known bugs listed under [Status](#status). Time entry, administration, and reporting are planned (see [Roadmap](#roadmap)).
 
-Liberty Bell is built with plain PHP, SQLite, and vanilla HTML/JS/CSS. There is no framework and no build step. The project is early in development: account registration, login, and token based authentication work today. Time entry, administration, and reporting are planned (see [Roadmap](#roadmap)).
+## Screenshots
+Login page:
+
+![Login page](docs/screenshots/login.png)
+
+Home page after logging in:
+
+![Home page](docs/screenshots/home.png)
+
+The pages are unstyled apart from [Simple.css](https://simplecss.org/). UI work is planned for v0.5.
+
+## Status
+What works today:
+
+- Register an account (`register.html`).
+- Log in (`login.html`) and see the home page with the logged in user's email.
+- Log out.
+
+Known problems (full list in [`docs/TASKS.md`](docs/TASKS.md)):
+
+- Registration creates the user but then reports "Failed to login" (B1). Log in on the login page afterwards.
+- Login and register redirect to `/Home.html` but the file is `home.html`. This works on Windows and 404s on Linux (B2).
+- The access token lasts 60 seconds, and once it expires you are logged out (B6, S2).
+
+## Security Note
+This is not ready to deploy. In particular, the JWT signing secret in `src/api/auth/_auth.php` is a placeholder (`'your-secret-key'`, marked TODO in the code), and `src/api/auth/refresh.php` has the same hard coded value. Anyone who knows it can forge login tokens. Replace it with a real secret before any real deployment. The other open security tasks are in the Security section of `docs/TASKS.md`.
 
 # Project Layout
 ```
@@ -28,28 +53,40 @@ docs/
   TASKS.md            task list: bugs, security, decisions, features by version, chores
   downloaded.md       index of third-party reference docs (PSR, MDN, OWASP, RFCs, SQLite, PHP)
   download.ps1        fetches those docs into docs/downloaded/ (git-ignored)
+  screenshots/        images used in this README
 start-php.sh          starts the dev server and opens a browser
 ```
 
 # Development Environment
-These notes are for a linux debian/ubuntu environment.
 
 ## Install
-To run this project, ensure that php & php-sqlite3 are installed.
+You need PHP 8.1 or newer (the code uses enums) with the SQLite3 extension.
+
+On Debian/Ubuntu:
 
 ```bash
 sudo apt install php php-sqlite3
 ```
 
-Recommended vscode extensions are listed in `.vscode/extensions.json` (PHP Intelephense, vscode-icons, and Taskpiea).
+On Windows, install PHP from [windows.php.net](https://windows.php.net/download/) and enable `extension=sqlite3` in `php.ini`.
+
+Recommended VS Code extensions are listed in `.vscode/extensions.json` (PHP Intelephense, vscode-icons, and Taskpiea).
 
 ## Run
-To run the project, start the php dev server, then go to localhost:8000 in your browser.
-The project has to be run as sudo because it stores the db & logs in folders only root can access.
+Start the PHP dev server from inside `src`, then open http://localhost:8000 in your browser.
+
+On Linux the server has to run as root, because the database and logs are stored in folders only root can write to (see [Data Locations](#data-locations)).
 
 ```bash
 cd src
 sudo php -S localhost:8000
+```
+
+On Windows, no `sudo` is needed:
+
+```
+cd src
+php -S localhost:8000
 ```
 
 Or use the helper script from inside `src`, which also opens a browser:
@@ -59,10 +96,12 @@ cd src
 ../start-php.sh
 ```
 
-A "Run PHP Server" launch configuration is also available in `.vscode/launch.json`.
+A "Run PHP Server" launch configuration is in `.vscode/launch.json`. Note that it starts the server in the repo root rather than in `src`.
 
 ## First Time Setup
-Before registering an account, the data folders and database have to exist. Open `http://localhost:8000` and click **setup** (or browse to `/api/_setup.php`). This creates the folders and the `users` table. It is safe to run more than once.
+Before registering an account, the data folders and database have to exist. Open http://localhost:8000 and click **setup** (or browse to `/api/_setup.php`). This creates the folders and the `users` table. It is safe to run more than once.
+
+Then go to the register page, create an account (passwords are 12-128 characters with no spaces), and log in.
 
 ## Data Locations
 Paths are defined in `src/api/_global.php` and depend on the OS.
@@ -83,7 +122,7 @@ Authentication is stateless and uses two JWTs (HS256) stored in HTTP-only cookie
 
 Passwords are hashed with bcrypt and must be 12-128 characters with no spaces. See `docs/design.md` for more on the design.
 
-*Note: the token signing secret is currently hard coded in `_auth.php` and the access token timeout is set very low for testing. Do not deploy this as-is.*
+The signing secret is a hard coded placeholder and the access token timeout is set to 60 seconds for testing. See [Security Note](#security-note).
 
 # Roadmap
 The full task list lives in `docs/TASKS.md`. At a high level:
